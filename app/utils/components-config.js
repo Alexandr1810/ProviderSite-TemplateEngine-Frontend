@@ -179,6 +179,7 @@ export async function loadItemsConfig(isAdmin = false) {
     i_icon: `${server_config.api_protocol}://${server_config.site_folder}/uploads/${server_config.site_key}/icons/i-icon.svg`,
     feather_icon: `${server_config.api_protocol}://${server_config.site_folder}/uploads/${server_config.site_key}/icons/feather.svg`,
     close_icon: `${server_config.api_protocol}://${server_config.site_folder}/uploads/${server_config.site_key}/icons/close.svg`,
+    sleep: `${server_config.api_protocol}://${server_config.site_folder}/uploads/${server_config.site_key}/icons/sleep.svg`,
     // Иконки для дополнительных услуг
     additionals: []
   }

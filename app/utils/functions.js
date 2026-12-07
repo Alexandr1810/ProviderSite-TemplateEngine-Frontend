@@ -15,6 +15,52 @@ export function openModal(modalId) {
   });
 }
 
+const NIGHT_POPUP_KEY = 'nightCallCenterPopupClosed';
+
+export function isNightKrasnoyarsk(date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Krasnoyarsk',
+    hour: 'numeric',
+    hourCycle: 'h23',
+  }).formatToParts(date);
+  const hour = Number(parts.find((part) => part.type === 'hour')?.value);
+  console.log('Время крск:', hour)
+  return hour >= 0 && hour < 8;
+}
+
+export function krasnoyarskDateKey(date = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Krasnoyarsk',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(date);
+}
+
+export function isClientDealPage(pathname) {
+  if (!pathname) return false;
+  if (pathname.startsWith('/blog')) return false;
+  if (pathname.startsWith('/admin')) return false;
+  if (pathname.startsWith('/login')) return false;
+  return true;
+}
+
+export function isNightPopupClosedToday() {
+  try {
+    return sessionStorage.getItem(NIGHT_POPUP_KEY) === krasnoyarskDateKey();
+  } catch {
+    return false;
+  }
+}
+
+export function markNightPopupClosed() {
+  try {
+    sessionStorage.setItem(NIGHT_POPUP_KEY, krasnoyarskDateKey());
+  } catch {
+    /* ignore private-mode storage errors */
+  }
+}
+
 export function closeModal(modalId) {
   const el = document.getElementById(modalId);
   if (!el) return;

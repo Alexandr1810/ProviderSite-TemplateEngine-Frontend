@@ -26,6 +26,7 @@ async function Header({params_city}){
                             <ModalLink item={item} key={index}/> : ''
                         ))
                     }
+                    {Number(site_config.blog_enabled) ? <a href="/blog">Блог</a> : null}
                     
                     <TpButton />
                 </div>

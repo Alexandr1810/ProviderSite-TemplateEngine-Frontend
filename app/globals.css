@@ -179,6 +179,9 @@ header{
 .headerTop .headerTop-menuBlock a.active{
   color: var(--primary-color);
 }
+.headerTop-menuBlock a:nth-child(4){
+  display: none;
+}
 .headerTop .headerTop-contactBlock{
   display: flex;
   flex-direction: column;
@@ -2185,13 +2188,26 @@ footer{
   text-align: center;
 }
 
-#dealModal .modal-content, #connectionModal .modal-content{
+#dealModal .modal-content, #connectionModal .modal-content, #nightModal .modal-content{
   width: 500px;
 }
-#dealModal .modal-body, #connectionModal .modal-body{
+#dealModal .modal-body, #connectionModal .modal-body, #nightModal .modal-body{
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+#nightModal .dealModal-infoBlock span:after {
+    content: "";
+    pointer-events: none;
+    width: 40px;
+    height: 35px;
+    filter: var(--primary-filter);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-image: var(--sleep);
+    position: absolute;
+    top: 40px;
+    left: 55%;
 }
 
 .dealModal-infoBlock{
@@ -2247,6 +2263,13 @@ footer{
 .dealModal-phoneBlock-or{
   font-size: 20px;
   color: #07131e;
+}
+
+#nightModal{
+  z-index: 1020;
+}
+#nightModal .modal-content{
+  overflow: auto;
 }
 
 .offerSection{
@@ -3494,6 +3517,11 @@ footer{
     left: 0px;
     rotate: 0deg;
   }
+  
+  .headerTop-menuBlock a:nth-child(4){
+    display: inline-block;
+    border-bottom: none;
+  }
 }
 @media (max-width: 850px) {
   .slider-textBlock{
@@ -3635,6 +3663,7 @@ footer{
   .headerTop-menuBlock a{
     border-bottom: 2px solid var(--primary-color);
   }
+  
 }
 @media (max-width: 570px) {
   .slider .bg-layer{
@@ -3865,7 +3894,7 @@ footer{
   .dealModal-infoBlock span{
     font-size: 20px;
   }
-  #dealModal .modal-content{
+  #dealModal .modal-content, #nightModal .modal-content{
     width: 100%;
   }
 

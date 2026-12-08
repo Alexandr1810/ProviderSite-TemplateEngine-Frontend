@@ -3573,7 +3573,7 @@ footer{
     font-size: 3em;
     text-align: center;
   }
-  .headerTop-menuBlock a:first-child{
+  .headerTop-menuBlock a.modalLink{
     display: none;
   }
 }

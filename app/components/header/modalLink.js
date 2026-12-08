@@ -10,7 +10,7 @@ export default function ModalLink({ item }) {
 
 
   return (
-    <a href='#' className={item.light ? 'active' : ''}
+    <a href='#' className={item.light ? 'modalLink active' : 'modalLink'}
         onClick={() => {
             setDealModal({modalName: item.modal_title, showPhone: false, reachGoal: item.ym_reachGoal})
             openModal('dealModal')

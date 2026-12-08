@@ -24,9 +24,9 @@ async function Header({params_city}){
                         header_links.map((item, index) => (
                             item.active ? 
                             <ModalLink item={item} key={index}/> : ''
-                        ))
+                        )) 
                     }
-                    {Number(site_config.blog_enabled) ? <a href="/blog">Блог</a> : null}
+                    {Number(site_config.blog_enabled) ? <a className="blogLink" href="/blog">Блог</a> : null}
                     
                     <TpButton />
                 </div>

@@ -94,7 +94,7 @@ export function NightModal({ icons, logo_small, activeCity, reachGoals, site_con
                 <div className='modal-body'>
                     <div className='dealModal-infoBlock f-column'>
                         <img src={logo_small} />
-                        <span>По техническим причинам вы сейчас не сможете нам позвонить, но если оставите заявку - перезвоним в течении 5ти минут. Приносим извинения за неудобства</span>
+                        <span>Сейчас наш колл-центр спит, но вы все еще можете оставить нам заявку на подключение — мы перезвоним вам в рабочее время!</span>
                     </div>
                     <div className='dealModal-formBlock'>
                         <span className='dealModal-formBlock-title'>Оставить заявку</span>

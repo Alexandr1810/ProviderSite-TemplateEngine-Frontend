@@ -25,7 +25,7 @@ export function isNightKrasnoyarsk(date = new Date()) {
   }).formatToParts(date);
   const hour = Number(parts.find((part) => part.type === 'hour')?.value);
   console.log('Время крск:', hour)
-  return hour >= 0 && hour <= 23; // < 8
+  return hour >= 0 && hour < 8;
 }
 
 export function krasnoyarskDateKey(date = new Date()) {

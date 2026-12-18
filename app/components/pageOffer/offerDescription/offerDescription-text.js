@@ -66,7 +66,7 @@ function OfferDescriptionText(props){
                     <br />
                     Тариф "{props.activeOffer.name}" от {props.genitive_provider_name} - это оптимальный выбор для тех, кто ценит высокое качество, скорость и удобство. Подключайтесь и получайте максимум удовольствия от пользования интернетом и телевидением!
                     <br />
-                    {props.activeOffer.connection_price > 0 && <span>Подключение в квартиру стоит {props.activeOffer.connection_price} руб единоразово.</span>}
+                    {props.activeOffer.connection_price > 0 && <span>Стоимость подключения уточняется у оператора, так как зависит от адреса.</span>}
                 </div>
             </div>
         </div>

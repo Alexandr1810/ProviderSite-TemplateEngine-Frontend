@@ -384,7 +384,13 @@ ${emptyFields}`)
                     </div>
                 </label>
                 <label>
-                    <span className='label-title'>SEO индексация</span>
+                    <span className='label-title hasDescription'>ID Ботфактор:
+                        <div className='label-decription'>Если поле заполено как "0" - Ботфактор будет выключен</div>
+                    </span>
+                    <input type='text' name='botFaqtorId' placeholder='123456' value={site_config.botFaqtorId || ''} onChange={handleChange} />
+                </label>
+                <label>
+                    <span className='label-title'>SEO индексация:</span>
                     <div className="radioContainer">
                         <div className="radioItem">
                             <input type='radio' name='seo_indexing' checked={site_config.seo_indexing ? Number(site_config.seo_indexing) : '0' } value="1" onChange={handleChange} />
@@ -405,19 +411,6 @@ ${emptyFields}`)
                         </div>
                         <div className="radioItem">
                             <input type='radio' name='yr_typeOf_site' checked={site_config.yr_typeOf_site ? !Number(site_config.yr_typeOf_site) : '0' } value="0" onChange={handleChange} />
-                            <span className='label-title'>Нет</span>
-                        </div>
-                    </div>
-                </label>
-                <label>
-                    <span className='label-title'>Показывать номер</span>
-                    <div className="radioContainer">
-                        <div className="radioItem">
-                            <input type='radio' name='show_phone' checked={site_config.show_phone ? Number(site_config.show_phone) : '0' } value="1" onChange={handleChange} />
-                            <span className='label-title'>Да</span>
-                        </div>
-                        <div className="radioItem">
-                            <input type='radio' name='show_phone' checked={site_config.show_phone ? !Number(site_config.show_phone) : '0' } value="0" onChange={handleChange} />
                             <span className='label-title'>Нет</span>
                         </div>
                     </div>
@@ -454,6 +447,19 @@ ${emptyFields}`)
                         </div>
                         <div className="radioItem">
                             <input type='radio' name='show_type_of_house' checked={site_config.show_type_of_house ? !Number(site_config.show_type_of_house) : '0' } value="0" onChange={handleChange} />
+                            <span className='label-title'>Нет</span>
+                        </div>
+                    </div>
+                </label>
+                <label>
+                    <span className='label-title'>Показывать номер:</span>
+                    <div className="radioContainer">
+                        <div className="radioItem">
+                            <input type='radio' name='show_phone' checked={site_config.show_phone ? Number(site_config.show_phone) : '0' } value="1" onChange={handleChange} />
+                            <span className='label-title'>Да</span>
+                        </div>
+                        <div className="radioItem">
+                            <input type='radio' name='show_phone' checked={site_config.show_phone ? !Number(site_config.show_phone) : '0' } value="0" onChange={handleChange} />
                             <span className='label-title'>Нет</span>
                         </div>
                     </div>

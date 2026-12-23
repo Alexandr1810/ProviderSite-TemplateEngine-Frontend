@@ -1,4 +1,5 @@
 import { Overpass } from "next/font/google";
+import { headers } from "next/headers";
 import "@/app/globals.css";
 import GlobalContext from '@/app/utils/globalContext';
 import { loadOffers } from '@/app/utils/getOffers';
@@ -89,6 +90,9 @@ export async function generateMetadata() {
 
 export default async function RootLayout({ children }) {
   const site_config = await loadConfig();
+  const botFaqtorId = Number(site_config.botFaqtorId) || 0;
+  const pathname = (await headers()).get('x-pathname') || '';
+  const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/');
   const { reachGoals } = await loadYMConfig()
 
   const styleConfig = await loadStyles();
@@ -99,6 +103,17 @@ export default async function RootLayout({ children }) {
 
   return (
     <html lang="ru" className={OverpassSans.className}>
+      <head>
+        {!isAdmin && botFaqtorId !== 0 && (
+          <>
+            <script
+              type="text/javascript"
+              dangerouslySetInnerHTML={{ __html: `window._ab_id_=${botFaqtorId}` }}
+            />
+            <script async src="https://cdn.botfaqtor.ru/one.js" />
+          </>
+        )}
+      </head>
       <body>
         <style dangerouslySetInnerHTML={{ __html: styleConfig }} />
         <style dangerouslySetInnerHTML={{ __html: allIconsCss }} />

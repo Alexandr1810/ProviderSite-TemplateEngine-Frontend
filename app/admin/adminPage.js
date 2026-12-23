@@ -130,7 +130,7 @@ function PageAdmin({
         <Navigator />
         <div className='content'>
           <General 
-            logo={logo_admin} 
+            logo={logo_admin}
             setLogo={setLogo_admin}
             logo_small={logo_small_admin} 
             setLogo_small={setLogo_small_admin}

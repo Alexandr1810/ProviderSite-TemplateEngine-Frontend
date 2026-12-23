@@ -2,6 +2,9 @@ import { NextResponse } from 'next/server';
 import { server_config } from '@/app/utils/server_config.js'
 
 export async function middleware(request) {
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set('x-pathname', request.nextUrl.pathname);
+
   if (request.nextUrl.pathname.startsWith('/admin')) {
     const cookie = request.headers.get('cookie') || '';
 
@@ -24,9 +27,13 @@ export async function middleware(request) {
     }
   }
 
-  return NextResponse.next();
+  return NextResponse.next({
+    request: {
+      headers: requestHeaders,
+    },
+  });
 }
 
 export const config = {
-  matcher: ['/admin/:path*'], //'/admin/:path*'
+  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
 };

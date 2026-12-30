@@ -100,7 +100,6 @@ export default async function RootLayout({ children }) {
 
   const { allOffers_plans } = await loadOffers();
 
-
   return (
     <html lang="ru" className={OverpassSans.className}>
       <head>
